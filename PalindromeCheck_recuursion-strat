@@ -1,0 +1,18 @@
+class Solution:
+    def palindromeCheck(self, s):
+        def solve(i, j):
+            if i >= j:
+                return True
+
+            if s[i] != s[j]:
+                return False
+
+            return solve(i + 1, j - 1)
+
+        return solve(0, len(s) - 1)
+
+
+s = "hannah"
+
+obj = Solution()
+print(obj.palindromeCheck(s))
